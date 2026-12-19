@@ -1,8 +1,8 @@
-import getLlmResponse from "./llm.js";
+import  getLLM from "./llm.js";
 import { getVectorStore } from "./pinecone.js";
 
 let question =
-  "What are Ankit Tiwari's core skills, projects, and education from Ankit.pdf?";
+  "What is Ankit Tiwari currently studying?";
 
 let vectorStore = await getVectorStore();
 
@@ -19,5 +19,5 @@ ${context}
 question: ${question}
 `;
 
-const answer = await getLlmResponse(prompt);
+const answer = await getLLM(prompt);
 console.log(answer);

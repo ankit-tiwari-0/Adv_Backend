@@ -1,7 +1,7 @@
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 dotenv.config();
-import { Pinecone } from '@pinecone-database/pinecone';
-import { PineconeEmbeddings, PineconeStore } from '@langchain/pinecone';
+import { Pinecone } from "@pinecone-database/pinecone";
+import { PineconeEmbeddings, PineconeStore } from "@langchain/pinecone";
 
 export const embeddings = new PineconeEmbeddings({
   model: "multilingual-e5-large",
