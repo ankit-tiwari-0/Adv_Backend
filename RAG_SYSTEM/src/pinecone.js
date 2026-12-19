@@ -1,20 +1,22 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import { Pinecone } from '@pinecone-database/pinecone';
+import { PineconeEmbeddings,PineconeStore} from '@langchain/pinecone'
+
+
+export const embeddings = new PineconeEmbeddings({
+    model: "multilingual-e5-large",
+}); // reads PINECONE_API_KEY and PINECONE_ENVIRONMENT
+
 
 const pc = new Pinecone({
     apiKey: process.env.PINECONE_API_KEY,
 }); // reads PINECONE_API_KEY
 
-await pc.indexes.create({
-  name: 'first-rag-system',
-  schema: {
-    fields: {
-      chunk_text: { type: 'string', fullTextSearch: { language: 'en' }, embed: {} },
-    },
-  },
-  waitUntilReady: true,
-  suppressConflicts: true,
-});
+export const pineconeIndex = pc.Index("first-rag-system"); 
 
-const index = pc.index({ name: 'first-rag-system', namespace: '__default__' });
+export const nameSpace = "rag-system"; // reads PINECONE_INDEX_NAME
+
+export const getVectorStore = async () => {
+ Pinecone.fromExistingIndex(embeddings, { pineconeIndex, nameSpace });   
+}
