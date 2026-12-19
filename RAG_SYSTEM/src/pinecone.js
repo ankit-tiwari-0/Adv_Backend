@@ -18,5 +18,5 @@ export const pineconeIndex = pc.Index("first-rag-system");
 export const nameSpace = "rag-system"; // reads PINECONE_INDEX_NAME
 
 export const getVectorStore = async () => {
- Pinecone.fromExistingIndex(embeddings, { pineconeIndex, nameSpace });   
+ PineconeStore.fromExistingIndex(embeddings, { pineconeIndex, nameSpace });   
 }
